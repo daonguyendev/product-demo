@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+    <style>
+      table,
+      tr,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Product List</h2>
+    <form action="#">
+      <input type="text" id="id" placeholder="Enter Id" />
+      <input type="text" id="name" placeholder="Enter Name" />
+      <input type="text" id="description" placeholder="Enter description" />
+      <input type="text" id="price" placeholder="Enter Price" />
+      <input type="text" id="quantity" placeholder="Enter Quantity" /><br />
+      <button onclick="addNewProduct()">Add</button>
+      <button onclick="editProduct(id)">Edit</button>
+    </form>
+    
+    <a href="./cart.html">Go to Cart</a><br />
+
+    <br />
+    <table>
+      <thead>
+        <tr class="product-title">
+          <td>Id</td>
+          <td>Name</td>
+          <td>Description</td>
+          <td>Price</td>
+          <td>Quantity</td>
+        </tr>
+      </thead>
+
+      <tbody id="productList"></tbody>
+    </table>
+
+    <script>
+      class Product {
+        constructor(id, name, description, price, quantity) {
+          this.id = id;
+          this.name = name;
+          this.description = description;
+          this.price = price;
+          this.quantity = quantity;
+        }
+      }
+
+      let products = new Array();
+
+      function main() {
+        initData(products);
+        displayProducts(products);
+
+        localStorage.setItem("cart", JSON.stringify(products));
+      }
+
+      main();
+
+      function initData(products) {
+        let product1 = new Product(1, "Jean", "Jean 123", "450", 25);
+        let product2 = new Product(2, "T-Shirt", "T-Shirt 456", "250", 35);
+        products.push(product1);
+        products.push(product2);
+      }
+
+      function displayProducts(products) {
+        let tbodyTag = document.getElementById("productList");
+        let items = "";
+
+        for (let i = 0; i < products.length; i++) {
+          items += `<tr class="product-item">
+                        <td>${products[i].id}</td>
+                        <td>${products[i].name}</td>
+                        <td>${products[i].description}</td>
+                        <td>${products[i].price}</td>
+                        <td>${products[i].quantity}</td>
+                    </tr>`;
+        }
+
+        tbodyTag.innerHTML = items;
+      }
+
+      function addNewProduct() {
+        let id = document.getElementById("id").value;
+        let name = document.getElementById("name").value;
+        let description = document.getElementById("description").value;
+        let price = document.getElementById("price").value;
+        let quantity = document.getElementById("quantity").value;
+
+        let newProduct = new Product(id, name, description, price, quantity);
+        products.push(newProduct);
+
+        displayProducts(products);
+      }
+    </script>
+  </body>
+</html>

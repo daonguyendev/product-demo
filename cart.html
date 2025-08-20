@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>My Shopping Cart</h2>
+    <div id="cart"></div>
+
+    <script>
+        let cartItems = localStorage.getItem("cart");
+        console.log(cartItems);
+
+        document.write(cartItems);
+    </script>
+</body>
+</html>
